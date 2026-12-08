@@ -12,11 +12,22 @@ LINE = (
 )
 
 
+def validate(line: str) -> None:
+    """Enforce the contest gate: 1-200 characters, real content."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"line length {len(line)} outside 1-200")
+    if not line.strip():
+        raise ValueError("line is only whitespace")
+    if "\n" in line:
+        raise ValueError("entry must be a single line")
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert LINE.strip()
+    validate(LINE)
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
+    # Write exactly the line bytes: no trailing newline, so the
+    # scorer reads the same 176 characters the gate measured.
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
 
